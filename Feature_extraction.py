@@ -24,3 +24,22 @@ class FeatureExtraction:
                             (location_2.latitude, location_2.longitude)).kilometers
 
         return distance
+
+    def diff_years_experience(years_cv, years_job):
+        scores = {
+            0: 0,
+            1: -10,
+            3: -100,
+            "3+": -1000
+            }
+        diff = years_job - years_cv
+        if diff <= 0:
+            diff = scores[0]
+        if diff > 0 and diff <=1:
+            diff = scores[1]
+        if diff > 1 and diff <= 3:
+            diff = scores[3]
+        if diff > 3:
+            diff = scores["3+"]
+            
+        return diff
