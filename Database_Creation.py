@@ -2,8 +2,7 @@ from Feature_extraction import FeatureExtraction
 import pandas as pd
 
 df = pd.read_csv("Dataset_Job_Matching.csv")
-Model_database = pd.read_csv("Model_database.csv")
-"""
+
 Cosine_Similarity = []
 for i in range(len(df["cv_text_x"])):
     cv_text_x = df["cv_text_x"].loc[i]
@@ -16,22 +15,20 @@ for i in range(len(df["location_city_x"])):
     city_1 = df["location_city_x"].loc[i]
     city_2 = df["location_city_y"].loc[i]
     Distance_Km.append(FeatureExtraction.distance_km(city_1, city_2))
-"""
+
 diff_experience = []
 for i in range(len(df["years_experience_x"])):
     years_cv = df["years_experience_x"].loc[i]
     years_job = df["years_experience_y"].loc[i]
     diff_experience.append(FeatureExtraction.diff_years_experience(years_cv = years_cv, years_job = years_job))
 
-Model_database["Diff Experience"] = diff_experience
-"""
 
 Model_database = pd.DataFrame({
     "Cosine Similarity": Cosine_Similarity,
     "Distance Km": Distance_Km,
     "Diff Experience": diff_experience
 })
-"""
+
 Model_database.to_csv("C:/Users/Predator/Desktop/Job_Matching_System_Project/Model_database.csv", index=False)
 
 
