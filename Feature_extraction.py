@@ -25,21 +25,11 @@ class FeatureExtraction:
 
         return distance
 
-    def diff_years_experience(years_cv, years_job):
-        scores = {
-            0: 0,
-            1: -10,
-            3: -100,
-            "3+": -1000
-            }
-        diff = years_job - years_cv
-        if diff <= 0:
-            diff = scores[0]
-        if diff > 0 and diff <=1:
-            diff = scores[1]
-        if diff > 1 and diff <= 3:
-            diff = scores[3]
-        if diff > 3:
-            diff = scores["3+"]
-            
+    def diff_years_experience(year_cv, year_job):
+        diff = year_job - year_cv
         return diff
+    
+    def diff_skills_matching_cossim(skills_x, skills_y):
+        vector_x = embedding_model.embed_query(skills_x)
+        vector_y = embedding_model.embed_query(skills_y)
+        return SimilaritySearch.cossim(vector_x, vector_y)
