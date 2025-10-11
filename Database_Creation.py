@@ -38,7 +38,8 @@ Model_database = pd.DataFrame({
     "Cosine Similarity": Cosine_Similarity,
     "Distance Km": Distance_Km,
     "Diff Experience": diff_experience,
-    "Diff Skills": diff_skills
+    "Diff Skills": diff_skills,
+    "Known Languages": known_languages
 })
 
 Model_database.to_csv("C:/Users/Predator/Desktop/Job_Matching_System_Project/Model_database.csv", index=False)
