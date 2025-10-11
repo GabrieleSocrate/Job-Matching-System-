@@ -9,13 +9,11 @@ for i in range(len(df["cv_text_x"])):
     cv_text_y = df["cv_text_y"].loc[i]
     Cosine_Similarity.append(FeatureExtraction.similarity(cv_text_x, cv_text_y))
 
-
 Distance_Km = []
 for i in range(len(df["location_city_x"])):
     city_1 = df["location_city_x"].loc[i]
     city_2 = df["location_city_y"].loc[i]
     Distance_Km.append(FeatureExtraction.distance_km(city_1, city_2))
-
 
 diff_experience = []
 for i in range(len(df["years_experience_x"])):
@@ -28,6 +26,13 @@ for i in range(len(df["skills_x"])):
     skills_x = df["skills_x"].loc[i]
     skills_y = df["skills_y"].loc[i]
     diff_skills.append(FeatureExtraction.diff_skills_matching_cossim(skills_x,skills_y))
+
+known_languages = []
+for i in range(len(df["languages_x"])):
+    languages_x = df["languages_x"].loc[i]
+    languages_y = df["languages_y"].loc[i]
+    known_languages.append(FeatureExtraction.known_languages(languages_x, languages_y))
+
 
 Model_database = pd.DataFrame({
     "Cosine Similarity": Cosine_Similarity,
